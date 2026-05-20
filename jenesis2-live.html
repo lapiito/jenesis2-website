@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JENESIS2™ — Empowering Faith through Fashion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700;900&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --bronze: #8b6914;
+    --warm-white: #faf8f3;
+    --charcoal: #1c1c1c;
+    --muted: #6b6356;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-script: 'Pinyon Script', cursive;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--warm-white); color: var(--ink); font-family: var(--font-body); overflow-x: hidden; }
+
+  /* ANNOUNCEMENT */
+  .announcement {
+    background: var(--ink); color: var(--gold);
+    text-align: center; padding: 10px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(250,248,243,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 50px; display: flex; align-items: center;
+    justify-content: space-between; height: 72px;
+  }
+  .nav-logo { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cart-btn {
+    background: var(--ink); color: var(--gold); border: none;
+    padding: 10px 22px; font-family: var(--font-body); font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.2s;
+  }
+  .nav-cart-btn:hover { background: var(--gold); color: var(--ink); }
+
+  /* HERO */
+  .hero { min-height: 90vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+  .hero-left {
+    background: var(--ink); display: flex; flex-direction: column;
+    justify-content: center; padding: 80px 80px 80px 80px; position: relative;
+  }
+  .hero-left::after {
+    content: ''; position: absolute; top: 0; right: -55px;
+    width: 110px; height: 100%; background: var(--ink);
+    clip-path: polygon(0 0, 50% 0, 100% 100%, 0 100%); z-index: 2;
+  }
+  .hero-eyebrow { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 24px; }
+  .hero-title { font-family: var(--font-display); font-size: clamp(50px,5vw,76px); line-height: 1.0; font-weight: 300; color: var(--cream); margin-bottom: 10px; }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-title strong { display: block; font-weight: 700; }
+  .hero-script { font-family: var(--font-script); font-size: 50px; color: var(--gold-light); opacity: 0.55; margin: 4px 0 22px; line-height: 1; }
+  .hero-sub { font-size: 13px; line-height: 1.8; color: rgba(245,240,232,0.6); max-width: 360px; margin-bottom: 40px; font-weight: 300; }
+  .hero-cta-group { display: flex; gap: 14px; align-items: center; }
+  .btn-primary {
+    background: var(--gold); color: var(--ink); padding: 15px 38px;
+    font-family: var(--font-body); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; font-weight: 700; text-decoration: none;
+    display: inline-block; transition: all 0.3s; border: 2px solid var(--gold); cursor: pointer;
+  }
+  .btn-primary:hover { background: transparent; color: var(--gold); }
+  .btn-outline {
+    border: 1.5px solid rgba(245,240,232,0.25); color: var(--cream);
+    padding: 15px 34px; font-family: var(--font-body); font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 600;
+    text-decoration: none; display: inline-block; transition: all 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-right {
+    position: relative; background: linear-gradient(135deg,#1a1208 0%,#2d2010 40%,#1a1208 100%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-right-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%,rgba(201,168,76,.12) 0%,transparent 60%),
+                radial-gradient(ellipse at 80% 20%,rgba(201,168,76,.06) 0%,transparent 50%);
+  }
+  .hero-verse-card {
+    position: relative; z-index: 2; text-align: center;
+    padding: 60px 48px; border: 1px solid rgba(201,168,76,.2);
+    max-width: 400px; background: rgba(255,255,255,.03);
+    animation: fadeIn 1.2s ease 0.6s both;
+  }
+  .hero-verse-card::before {
+    content: '\201C'; font-family: var(--font-display); font-size: 110px;
+    color: var(--gold); opacity: 0.12; position: absolute; top: -15px; left: 16px; line-height: 1;
+  }
+  .verse-text { font-family: var(--font-display); font-size: 24px; font-style: italic; color: var(--cream); line-height: 1.5; font-weight: 300; margin-bottom: 18px; }
+  .verse-ref { font-size: 11px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 600; }
+  .hero-cross { position: absolute; bottom: 36px; right: 36px; font-size: 80px; color: var(--gold); opacity: 0.06; font-family: serif; }
+
+  /* STATS */
+  .stats-bar { background: var(--gold); padding: 22px 80px; display: flex; justify-content: space-around; align-items: center; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--bronze); font-weight: 600; margin-top: 3px; }
+  .stat-div { width: 1px; height: 38px; background: rgba(10,10,10,.15); }
+
+  /* SECTION HEADER */
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-eyebrow { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; display: block; }
+  .section-title { font-family: var(--font-display); font-size: clamp(34px,4vw,54px); font-weight: 300; line-height: 1.1; color: var(--ink); }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-title.light { color: var(--cream); }
+  .section-line { width: 50px; height: 1px; background: var(--gold); margin: 18px auto 0; }
+
+  /* LOADING STATE */
+  .loading-state {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 80px 20px; gap: 20px;
+  }
+  .spinner {
+    width: 40px; height: 40px; border: 2px solid rgba(201,168,76,.2);
+    border-top-color: var(--gold); border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+  /* SHOP SELECTOR */
+  .shop-selector-section { padding: 60px 60px 20px; background: var(--warm-white); }
+  .shop-selector-inner { max-width: 500px; margin: 0 auto; text-align: center; }
+  .shop-select {
+    width: 100%; padding: 14px 20px; border: 1px solid rgba(201,168,76,.4);
+    background: white; font-family: var(--font-body); font-size: 13px;
+    color: var(--ink); outline: none; cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 16px center;
+    margin-top: 16px;
+  }
+  .shop-select:focus { border-color: var(--gold); }
+
+  /* PRODUCTS GRID */
+  .products-section { padding: 80px 60px; background: var(--ink); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    background: var(--charcoal); cursor: pointer; position: relative;
+    transition: transform 0.3s; overflow: hidden;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-img-wrap {
+    aspect-ratio: 1; overflow: hidden; position: relative;
+    background: #1a1a1a; display: flex; align-items: center; justify-content: center;
+  }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+  .product-img-placeholder { font-size: 60px; opacity: 0.2; }
+  .product-overlay-btn {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0); transition: background 0.3s;
+  }
+  .product-card:hover .product-overlay-btn { background: rgba(0,0,0,.4); }
+  .overlay-cta {
+    opacity: 0; background: var(--gold); color: var(--ink);
+    padding: 10px 22px; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; font-weight: 700; transform: translateY(8px);
+    transition: all 0.3s; border: none; cursor: pointer;
+  }
+  .product-card:hover .overlay-cta { opacity: 1; transform: translateY(0); }
+  .product-info { padding: 18px 20px 22px; }
+  .product-name { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--cream); margin-bottom: 4px; line-height: 1.2; }
+  .product-type-tag { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+  .product-price { font-family: var(--font-display); font-size: 18px; color: var(--gold); font-weight: 600; }
+  .product-badge-tag {
+    position: absolute; top: 12px; left: 12px; background: var(--gold);
+    color: var(--ink); font-size: 9px; letter-spacing: 1.5px;
+    text-transform: uppercase; font-weight: 700; padding: 4px 10px; z-index: 2;
+  }
+  .error-state {
+    text-align: center; padding: 60px 20px; color: var(--cream);
+  }
+  .error-state p { font-size: 14px; color: rgba(245,240,232,.5); margin-top: 12px; }
+  .retry-btn {
+    margin-top: 24px; background: var(--gold); color: var(--ink);
+    border: none; padding: 12px 28px; font-family: var(--font-body);
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700; cursor: pointer;
+  }
+
+  /* ABOUT */
+  .mission-section {
+    padding: 110px 80px; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 90px; align-items: center; background: var(--cream);
+  }
+  .mission-script { font-family: var(--font-script); font-size: 90px; color: var(--gold); opacity: 0.18; position: absolute; top: -20px; left: -20px; line-height: 1; pointer-events: none; }
+  .mission-heading { font-family: var(--font-display); font-size: clamp(38px,4vw,60px); line-height: 1.05; font-weight: 300; color: var(--ink); margin-bottom: 22px; }
+  .mission-heading em { font-style: italic; color: var(--gold); }
+  .mission-text { font-size: 13px; line-height: 1.9; color: var(--muted); margin-bottom: 16px; font-weight: 300; }
+  .mission-verse { border-left: 3px solid var(--gold); padding-left: 20px; margin: 28px 0; }
+  .mission-verse p { font-family: var(--font-display); font-size: 19px; font-style: italic; color: var(--ink); line-height: 1.5; margin-bottom: 6px; }
+  .mission-verse cite { font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; font-weight: 600; font-style: normal; }
+  .mission-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mission-card { background: var(--ink); padding: 28px 22px; text-align: center; }
+  .mission-card.accent { background: var(--gold); }
+  .mc-icon { font-size: 28px; margin-bottom: 10px; }
+  .mc-title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--cream); margin-bottom: 6px; }
+  .mission-card.accent .mc-title { color: var(--ink); }
+  .mc-text { font-size: 11px; line-height: 1.6; color: var(--muted); font-weight: 300; }
+  .mission-card.accent .mc-text { color: var(--bronze); }
+
+  /* FEATURES */
+  .features-bar { background: var(--ink); padding: 50px 80px; display: grid; grid-template-columns: repeat(4,1fr); }
+  .feature { padding: 30px 28px; border-right: 1px solid rgba(255,255,255,.05); text-align: center; transition: background 0.3s; }
+  .feature:last-child { border-right: none; }
+  .feature:hover { background: rgba(201,168,76,.04); }
+  .feature-icon { font-size: 26px; margin-bottom: 14px; display: block; }
+  .feature-title { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 7px; }
+  .feature-desc { font-size: 11px; color: rgba(245,240,232,.4); line-height: 1.6; font-weight: 300; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { padding: 90px 60px; background: var(--warm-white); }
+  .t-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; margin-top: 56px; }
+  .t-card { background: var(--cream); padding: 44px 36px; position: relative; }
+  .t-card.featured { background: var(--ink); }
+  .t-quote-mark { font-family: var(--font-display); font-size: 70px; color: var(--gold); opacity: 0.18; line-height: 0.8; margin-bottom: 14px; display: block; }
+  .t-text { font-family: var(--font-display); font-size: 16px; font-style: italic; line-height: 1.7; color: var(--ink); margin-bottom: 22px; }
+  .t-card.featured .t-text { color: var(--cream); }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--ink); flex-shrink: 0; }
+  .t-name { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--ink); text-transform: uppercase; }
+  .t-card.featured .t-name { color: var(--cream); }
+  .t-role { font-size: 10px; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
+  .t-stars { color: var(--gold); font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; }
+
+  /* NEWSLETTER */
+  .cta-section {
+    background: var(--ink); padding: 90px 80px;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    gap: 80px; position: relative; overflow: hidden;
+  }
+  .cta-section::before { content: '✝'; position: absolute; right: 60px; font-size: 280px; color: rgba(201,168,76,.03); font-family: serif; }
+  .cta-eyebrow { font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; font-weight: 700; margin-bottom: 18px; }
+  .cta-heading { font-family: var(--font-display); font-size: clamp(36px,4vw,56px); font-weight: 300; color: var(--cream); line-height: 1.1; margin-bottom: 20px; }
+  .cta-heading em { font-style: italic; color: var(--gold); }
+  .cta-text { font-size: 13px; line-height: 1.8; color: rgba(245,240,232,.5); font-weight: 300; }
+  .nl-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+  .nl-input {
+    width: 100%; padding: 14px 18px; border: 1px solid rgba(201,168,76,.2);
+    background: rgba(255,255,255,.04); color: var(--cream); font-family: var(--font-body);
+    font-size: 13px; outline: none; transition: border-color 0.2s; margin-bottom: 10px;
+  }
+  .nl-input:focus { border-color: var(--gold); }
+  .nl-input::placeholder { color: rgba(245,240,232,.25); }
+
+  /* FOOTER */
+  footer { background: #060606; padding: 70px 80px 36px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; margin-bottom: 56px; }
+  .footer-brand { font-family: var(--font-display); font-size: 30px; font-weight: 700; color: var(--cream); letter-spacing: 4px; margin-bottom: 4px; }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+  .footer-mission { font-size: 12px; line-height: 1.8; color: rgba(245,240,232,.35); font-weight: 300; max-width: 280px; margin-bottom: 24px; }
+  .footer-socials { display: flex; gap: 10px; }
+  .social-btn { width: 34px; height: 34px; border: 1px solid rgba(201,168,76,.18); display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; transition: all 0.2s; color: var(--muted); text-decoration: none; }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 22px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 12px; color: rgba(245,240,232,.35); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.04); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .footer-copy { color: rgba(245,240,232,.2); }
+  .pay-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pay-badge { background: rgba(255,255,255,.05); padding: 4px 9px; font-size: 9px; letter-spacing: 1px; color: rgba(245,240,232,.35); text-transform: uppercase; font-weight: 600; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hero-left > * { animation: fadeUp 0.8s ease both; }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title { animation-delay: 0.2s; }
+  .hero-script { animation-delay: 0.3s; }
+  .hero-sub { animation-delay: 0.4s; }
+  .hero-cta-group { animation-delay: 0.5s; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 999;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    animation: fadeIn 0.2s ease;
+  }
+  .modal-box {
+    background: var(--warm-white); max-width: 640px; width: 100%;
+    max-height: 85vh; overflow-y: auto; position: relative;
+  }
+  .modal-close {
+    position: sticky; top: 0; float: right; background: var(--ink); color: var(--gold);
+    border: none; padding: 10px 18px; font-size: 18px; cursor: pointer; z-index: 10;
+  }
+  .modal-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 80px; }
+  .modal-body { padding: 28px 32px 36px; }
+  .modal-title { font-family: var(--font-display); font-size: 30px; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+  .modal-price { font-family: var(--font-display); font-size: 22px; color: var(--gold); font-weight: 600; margin-bottom: 16px; }
+  .modal-desc { font-size: 13px; line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-weight: 300; }
+  .modal-shop-btn {
+    display: inline-block; background: var(--ink); color: var(--gold);
+    padding: 14px 36px; font-family: var(--font-body); font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase; font-weight: 700;
+    text-decoration: none; transition: all 0.2s; border: 2px solid var(--ink); cursor: pointer;
+  }
+  .modal-shop-btn:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-left::after { display: none; }
+    .hero-right { min-height: 380px; }
+    .hero-left { padding: 60px 36px; }
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .mission-section { grid-template-columns: 1fr; padding: 60px 36px; gap: 36px; }
+    .features-bar { grid-template-columns: 1fr 1fr; padding: 40px; }
+    .t-grid { grid-template-columns: 1fr; }
+    .cta-section { grid-template-columns: 1fr; padding: 60px 36px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    .stats-bar { padding: 20px 24px; flex-wrap: wrap; gap: 16px; }
+    .stat-div { display: none; }
+    .products-section, .testimonials-section { padding: 60px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="announcement">✦ Free Shipping on All Orders &nbsp;·&nbsp; 2500+ Happy Customers &nbsp;·&nbsp; 100% Eco-Friendly ✦</div>
+
+<nav>
+  <a href="#" class="nav-logo">JENESIS<span>2™</span></a>
+  <ul class="nav-links">
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="https://jenesis2.com/pages/faq" target="_blank">FAQ</a></li>
+    <li><a href="https://jenesis2.com/pages/contact" target="_blank">Contact</a></li>
+  </ul>
+  <button class="nav-cart-btn">Cart (0)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-eyebrow">✦ Empowering Faith through Fashion</span>
+    <h1 class="hero-title">
+      Wear Your<br>
+      <em>Faith</em>
+      <strong>Boldly.</strong>
+    </h1>
+    <div class="hero-script">Walk in His Light</div>
+    <p class="hero-sub">Divinely inspired Christian apparel that serves as a beacon of Hope, Love, and Faith. Every piece carries a message — wear yours proudly.</p>
+    <div class="hero-cta-group">
+      <a href="#shop" class="btn-primary">Shop Now</a>
+      <a href="#about" class="btn-outline">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-verse-card">
+      <p class="verse-text">"I can do all things through Christ who strengthens me."</p>
+      <span class="verse-ref">Philippians 4:13</span>
+    </div>
+    <div class="hero-cross">✝</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">2500+</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Eco-Friendly</div></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+  <div class="stat-div"></div>
+  <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Faith-Inspired Designs</div></div>
+</div>
+
+<!-- SHOP SELECTOR + PRODUCTS -->
+<section class="products-section" id="shop">
+  <div class="section-header">
+    <span class="section-eyebrow" style="color:var(--gold)">✦ Live from Printify</span>
+    <h2 class="section-title light">Your <em>Products</em></h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Shop selector -->
+  <div id="shopSelectorWrap" style="text-align:center; margin-bottom:40px; display:none;">
+    <span style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600;">Select Your Shop</span>
+    <select class="shop-select" id="shopSelect" style="max-width:400px; margin: 14px auto 0; display:block;"></select>
+  </div>
+
+  <!-- Products container -->
+  <div id="productsContainer">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <div class="loading-text">Loading your products from Printify…</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="mission-section" id="about">
+  <div style="position:relative;">
+    <div class="mission-script">Faith</div>
+    <div style="position:relative; z-index:1;">
+      <h2 class="mission-heading">Welcome to<br><em>Jenesis2</em></h2>
+      <p class="mission-text">Where faith meets fashion and inspires the heart. We create a platform where Christians can integrate their faith into everyday life — initiating conversations and divinely inspired connections.</p>
+      <p class="mission-text">Through every stitch, it is our intention to ignite dialogues, kindle faith, spread a spirit of love, and bind believers together on a collective path of devotion.</p>
+      <div class="mission-verse">
+        <p>"Faith is being sure of what we hope for and certain of what we do not see."</p>
+        <cite>Hebrews 11:1</cite>
+      </div>
+      <a href="https://jenesis2.com/pages/about-us" target="_blank" class="btn-primary" style="background:var(--ink); color:var(--gold); border-color:var(--ink);">Read Our Story</a>
+    </div>
+  </div>
+  <div class="mission-cards">
+    <div class="mission-card"><div class="mc-icon">✝</div><div class="mc-title">Faith</div><div class="mc-text">Every design carries a message of unshakeable faith in Christ</div></div>
+    <div class="mission-card accent"><div class="mc-icon">❤️</div><div class="mc-title">Love</div><div class="mc-text">Spreading God's message of love to every community</div></div>
+    <div class="mission-card accent"><div class="mc-icon">🕊️</div><div class="mc-title">Hope</div><div class="mc-text">Nurturing hope and encouraging confident steps in faith</div></div>
+    <div class="mission-card"><div class="mc-icon">🌿</div><div class="mc-title">Purpose</div><div class="mc-text">Fashion that carries meaning far beyond the fabric</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-bar">
+  <div class="feature"><span class="feature-icon">🚚</span><div class="feature-title">Free Shipping</div><div class="feature-desc">Free shipping on all orders, no minimum required</div></div>
+  <div class="feature"><span class="feature-icon">🔒</span><div class="feature-title">Secure Payment</div><div class="feature-desc">100% secure payment processing</div></div>
+  <div class="feature"><span class="feature-icon">💬</span><div class="feature-title">24/7 Support</div><div class="feature-desc">We're here for you any time</div></div>
+  <div class="feature"><span class="feature-icon">⭐</span><div class="feature-title">Quality Assured</div><div class="feature-desc">100% quality guaranteed on every product</div></div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="section-header">
+    <span class="section-eyebrow">✦ Customer Stories</span>
+    <h2 class="section-title">Our <em>Community</em> Speaks</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="t-grid">
+    <div class="t-card">
+      <span class="t-quote-mark">"</span>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">Jenesis2's apparel is a true testament to faith. Every time I wear my 'No Weapon Formed Against Me' T-shirt, I feel my inner strength building. It's not just clothing — it's uplifting.</p>
+      <div class="t-author"><div class="t-avatar">S</div><div><div class="t-name">Sarah L.</div><div class="t-role">Happy Customer</div></div></div>
+    </div>
+    <div class="t-card featured">
+      <span class="t-quote-mark" style="color:var(--gold);">"</span>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">I'm a teacher and when I saw 'Teaching is my Superpower,' I had to have it. It's a statement of my passion and purpose. The quality exceeded my expectations.</p>
+      <div class="t-author"><div class="t-avatar">M</div><div><div class="t-name">Michael R.</div><div class="t-role">Happy Customer</div></div></div>
+    </div>
+    <div class="t-card">
+      <span class="t-quote-mark">"</span>
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">Jenesis2 is my go-to for faith-inspired apparel. Each piece carries a different message for every season of your life. Wearing the 'Faith Hoodie' feels like everything is going to be okay.</p>
+      <div class="t-author"><div class="t-avatar">J</div><div><div class="t-name">Julia W.</div><div class="t-role">Happy Customer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER CTA -->
+<section class="cta-section">
+  <div>
+    <div class="cta-eyebrow">✦ Stay Connected</div>
+    <h2 class="cta-heading">Fueling Faith,<br><em>Inspiring Hope</em></h2>
+    <p class="cta-text">From empowering T-shirts to embracing hoodies and thought-provoking coffee mugs, each piece unites us in a journey of collective hope and unwavering devotion.</p>
+  </div>
+  <div style="position:relative; z-index:1;">
+    <div class="nl-label">Sign Up for Latest Releases &amp; Sales</div>
+    <input type="text" class="nl-input" placeholder="Your name">
+    <input type="email" class="nl-input" placeholder="Your email address">
+    <button class="btn-primary">Subscribe Now</button>
+    <div style="margin-top:22px;">
+      <a href="https://jenesis2.com/pages/contact" target="_blank" style="font-size:11px; letter-spacing:2px; color:rgba(245,240,232,.35); text-decoration:none; text-transform:uppercase; font-weight:600;">Or email: customtees@jenesis2.com →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">JENESIS<span>2™</span></div>
+      <div class="footer-tagline">Empowering Faith through Fashion</div>
+      <p class="footer-mission">Our mission is to create a platform where Christians can integrate their faith into everyday life, initiating conversations and divinely inspired connections that lead to personal growth.</p>
+      <div class="footer-socials">
+        <a href="https://facebook.com" target="_blank" class="social-btn">f</a>
+        <a href="https://pinterest.com" target="_blank" class="social-btn">P</a>
+        <a href="https://instagram.com" target="_blank" class="social-btn">ig</a>
+        <a href="mailto:customtees@jenesis2.com" class="social-btn">@</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Explore</div>
+      <ul class="footer-links">
+        <li><a href="https://jenesis2.com/" target="_blank">Home</a></li>
+        <li><a href="https://jenesis2.com/collections" target="_blank">Shop All</a></li>
+        <li><a href="https://jenesis2.com/collections/new-arrivals" target="_blank">New Arrivals</a></li>
+        <li><a href="https://jenesis2.com/pages/about-us" target="_blank">About Us</a></li>
+        <li><a href="https://jenesis2.com/pages/reviews" target="_blank">Reviews</a></li>
+        <li><a href="https://jenesis2.bixgrow.com/register" target="_blank">Become an Affiliate</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Collections</div>
+      <ul class="footer-links">
+        <li><a href="https://jenesis2.com/collections/t-shirts" target="_blank">T-Shirts</a></li>
+        <li><a href="https://jenesis2.com/collections/hoodies" target="_blank">Hoodies</a></li>
+        <li><a href="https://jenesis2.com/collections/coffee-mugs" target="_blank">Coffee Mugs</a></li>
+        <li><a href="https://jenesis2.com/collections/superpower" target="_blank">SuperPower</a></li>
+        <li><a href="https://jenesis2.com/collections/warfare" target="_blank">WarFare</a></li>
+        <li><a href="https://jenesis2.com/collections/chaplains" target="_blank">Chaplains</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Information</div>
+      <ul class="footer-links">
+        <li><a href="https://jenesis2.com/pages/faq" target="_blank">FAQ</a></li>
+        <li><a href="https://jenesis2.com/pages/contact" target="_blank">Contact Us</a></li>
+        <li><a href="https://jenesis2.com/pages/track-order" target="_blank">Track Order</a></li>
+        <li><a href="https://jenesis2.com/policies/shipping-policy" target="_blank">Shipping Policy</a></li>
+        <li><a href="https://jenesis2.com/policies/refund-policy" target="_blank">Refund Policy</a></li>
+        <li><a href="https://jenesis2.com/policies/privacy-policy" target="_blank">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Jenesis2™. All Rights Reserved.</div>
+    <div class="pay-badges">
+      <span class="pay-badge">Visa</span>
+      <span class="pay-badge">Mastercard</span>
+      <span class="pay-badge">PayPal</span>
+      <span class="pay-badge">Apple Pay</span>
+      <span class="pay-badge">Google Pay</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" style="display:none;"></div>
+
+<script>
+const API_TOKEN = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiIzN2Q0YmQzMDM1ZmUxMWU5YTgwM2FiN2VlYjNjY2M5NyIsImp0aSI6ImZiODY4YjdlYWZkZjAzMzhhYTIwYjM0ODk5MmI1ZjlmMjYwZDliYjVmNjk4MjE4NDA4NDcwMzVhZjJiMzgwMTU5ZjA1YzNjMDg0ZWYzYzJlIiwiaWF0IjoxNzc5MjYzNzcxLjIwNDg5NCwibmJmIjoxNzc5MjYzNzcxLjIwNDg5NywiZXhwIjoxODEwNzk5NzcxLjE4OTgwNywic3ViIjoiMTQzOTA5MjMiLCJzY29wZXMiOlsic2hvcHMubWFuYWdlIiwic2hvcHMucmVhZCIsImNhdGFsb2cucmVhZCIsIm9yZGVycy5yZWFkIiwib3JkZXJzLndyaXRlIiwicHJvZHVjdHMucmVhZCIsInByb2R1Y3RzLndyaXRlIiwid2ViaG9va3MucmVhZCIsIndlYmhvb2tzLndyaXRlIiwidXBsb2Fkcy5yZWFkIiwidXBsb2Fkcy53cml0ZSIsInByaW50X3Byb3ZpZGVycy5yZWFkIiwidXNlci5pbmZvIl19.aJGMhBKo8HD1352ejaOhHvi9jNay3eHy-ih9VBILp_SMrCF2EajU7KiwzMAoAEK3JBy7ITLvLJNW2O14t348d2Oq5ij0T9bDBJotxP9RmOyw-LHr5LahxT0NUtW7yAjVDF3KduWkjfE0U1CsKcDHu_uqs61KK0eC1wIFjRSXIRirXNTY-KcFNNJfTSu3jXVcngOrBbRvuqXSqW1XyQASgwimOkW4B7KkM3y5P8xVY8yrTYybj0NQnwPfrUUvmwhef32NYzaGeeYxTZrN9JUo-ScmZBV6Gt7CTmHumHch9r2q66ybOpLdDZ4bMbuA-cir44j6aj8-wFRXv66f6qBnjcSfwcWwgZf7GzudXIhWlw8UHL0Y8Fa8LdN5i4GEiLFgljTykVANmc4T0F_KeU-Y5FwUo7t6WjOtoGejxtZyGtA7VYoEXMAk_s9yKwWF4viwy3yaH3jp3nbFl7Wq96oB2kST8L8F42fTNSDCqumMYZqVIN1Q1sNbNsEyI3-I0pwTnO_HjZC_A--wFKuMI_w7udtRnL0OTF2mCvwhu4xwdBr8w1TNYBqGtosFJeko0gahdsMjSBNfWYGedIcKhO6a6qr40y7-8yDSPA1YdUyfqAM967Y1H_rV-HQjIuFheLUZlM_YRZjjjaMOaiX_UnXbfAJYKeZQFffPJlLFas0JhE8';
+
+const PROXY = 'https://api.printify.com/v1';
+
+const headers = {
+  'Authorization': `Bearer ${API_TOKEN}`,
+  'Content-Type': 'application/json'
+};
+
+let currentShopId = null;
+let allProducts = [];
+
+// Emoji placeholder per product type
+function getEmoji(title = '') {
+  const t = title.toLowerCase();
+  if (t.includes('hoodie') || t.includes('sweatshirt')) return '🧥';
+  if (t.includes('mug') || t.includes('cup')) return '☕';
+  if (t.includes('hat') || t.includes('cap')) return '🧢';
+  if (t.includes('bag') || t.includes('tote')) return '👜';
+  if (t.includes('phone') || t.includes('case')) return '📱';
+  if (t.includes('poster') || t.includes('print')) return '🖼️';
+  return '👕';
+}
+
+function formatPrice(variants = []) {
+  if (!variants.length) return '';
+  const prices = variants.map(v => v.price).filter(Boolean);
+  if (!prices.length) return '';
+  const min = Math.min(...prices);
+  const formatted = (min / 100).toFixed(2);
+  return prices.length > 1 ? `from $${formatted}` : `$${formatted}`;
+}
+
+async function fetchShops() {
+  const res = await fetch(`${PROXY}/shops.json`, { headers });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return res.json();
+}
+
+async function fetchProducts(shopId) {
+  const res = await fetch(`${PROXY}/shops/${shopId}/products.json?limit=20`, { headers });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return res.json();
+}
+
+function renderProducts(products) {
+  const container = document.getElementById('productsContainer');
+  if (!products.length) {
+    container.innerHTML = `<div class="error-state"><div style="font-size:40px;margin-bottom:16px;">📦</div><h3 style="font-family:var(--font-display);font-size:26px;color:var(--cream);font-weight:300;">No products found</h3><p>This shop doesn't have any published products yet.</p></div>`;
+    return;
+  }
+  allProducts = products;
+  const html = products.map((p, i) => {
+    const img = p.images && p.images[0] ? p.images[0].src : null;
+    const price = formatPrice(p.variants);
+    const emoji = getEmoji(p.title);
+    const badges = ['Best Seller','New Arrival','Popular','Fan Favorite'];
+    const badge = i < 4 ? `<span class="product-badge-tag">${badges[i]}</span>` : '';
+    const imgHtml = img
+      ? `<img src="${img}" alt="${p.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="product-img-placeholder" style="display:none;">${emoji}</div>`
+      : `<div class="product-img-placeholder">${emoji}</div>`;
+    return `
+      <div class="product-card" onclick="openModal(${i})">
+        <div class="product-img-wrap">
+          ${imgHtml}
+          <div class="product-overlay-btn"><button class="overlay-cta">View Product</button></div>
+          ${badge}
+        </div>
+        <div class="product-info">
+          <div class="product-type-tag">${p.tags && p.tags[0] ? p.tags[0] : 'Apparel'}</div>
+          <div class="product-name">${p.title}</div>
+          <div class="product-price">${price || 'View Pricing'}</div>
+        </div>
+      </div>`;
+  }).join('');
+  container.innerHTML = `<div class="products-grid">${html}</div>`;
+}
+
+function openModal(idx) {
+  const p = allProducts[idx];
+  if (!p) return;
+  const img = p.images && p.images[0] ? p.images[0].src : null;
+  const price = formatPrice(p.variants);
+  const emoji = getEmoji(p.title);
+  const desc = p.description ? p.description.replace(/<[^>]*>/g,'').substring(0,300) + (p.description.length > 300 ? '…' : '') : 'A beautifully crafted faith-inspired piece from Jenesis2.';
+  const modal = document.getElementById('productModal');
+  modal.style.display = 'flex';
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        ${img ? `<img src="${img}" alt="${p.title}" style="width:100%;aspect-ratio:1;object-fit:cover;">` : `<div style="width:100%;aspect-ratio:1;background:#1a1a1a;display:flex;align-items:center;justify-content:center;font-size:90px;opacity:.3;">${emoji}</div>`}
+        <div class="modal-body">
+          <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;">Jenesis2™</div>
+          <div class="modal-title">${p.title}</div>
+          <div class="modal-price">${price || 'Contact for pricing'}</div>
+          <div class="modal-desc">${desc}</div>
+          <a href="https://jenesis2.com/collections" target="_blank" class="modal-shop-btn">Shop on Jenesis2.com →</a>
+        </div>
+      </div>
+    </div>`;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('productModal').style.display = 'none';
+  document.getElementById('productModal').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+async function loadShopsAndProducts() {
+  const container = document.getElementById('productsContainer');
+  try {
+    const shops = await fetchShops();
+    if (!shops || !shops.length) {
+      container.innerHTML = `<div class="error-state"><h3 style="font-family:var(--font-display);font-size:24px;color:var(--cream);font-weight:300;">No shops found</h3><p>Your Printify account doesn't have any shops yet.</p></div>`;
+      return;
+    }
+
+    if (shops.length === 1) {
+      currentShopId = shops[0].id;
+    } else {
+      // Show shop selector
+      const wrap = document.getElementById('shopSelectorWrap');
+      const sel = document.getElementById('shopSelect');
+      sel.innerHTML = shops.map(s => `<option value="${s.id}">${s.title}</option>`).join('');
+      wrap.style.display = 'block';
+      currentShopId = shops[0].id;
+      sel.addEventListener('change', async () => {
+        currentShopId = sel.value;
+        container.innerHTML = `<div class="loading-state"><div class="spinner"></div><div class="loading-text">Loading products…</div></div>`;
+        try {
+          const data = await fetchProducts(currentShopId);
+          renderProducts(data.data || []);
+        } catch (e) {
+          showProductsError(e);
+        }
+      });
+    }
+
+    const data = await fetchProducts(currentShopId);
+    renderProducts(data.data || []);
+
+  } catch (err) {
+    showProductsError(err);
+  }
+}
+
+function showProductsError(err) {
+  const container = document.getElementById('productsContainer');
+  const isCORS = err.message.includes('fetch') || err.message.includes('Failed');
+  container.innerHTML = `
+    <div class="error-state">
+      <div style="font-size:36px;margin-bottom:16px;">⚠️</div>
+      <h3 style="font-family:var(--font-display);font-size:24px;color:var(--cream);font-weight:300;">
+        ${isCORS ? 'CORS Restriction' : 'Could not load products'}
+      </h3>
+      <p style="max-width:500px;margin:12px auto 0;">
+        ${isCORS
+          ? 'Browsers block direct Printify API calls due to CORS policy. To go live, host this site on a server with a backend proxy, or use Printify\'s Pop-Up Store feature.'
+          : `Error: ${err.message}. Check your API key and try again.`
+        }
+      </p>
+      <div style="margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+        <a href="https://jenesis2.com/collections" target="_blank" class="btn-primary" style="border:2px solid var(--gold);">Browse on Jenesis2.com</a>
+        <button class="retry-btn" onclick="loadShopsAndProducts()">Retry</button>
+      </div>
+    </div>`;
+}
+
+// Init
+loadShopsAndProducts();
+</script>
+</body>
+</html>
